@@ -1,0 +1,18 @@
+version: "3.9"
+
+# Development overrides — use with:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  api:
+    build:
+      target: builder          # Use builder stage (includes devDependencies)
+    environment:
+      NODE_ENV: development
+    command: ["node_modules/.bin/nodemon", "src/index.js"]
+    volumes:
+      - .:/app                 # Mount source for hot reload
+      - /app/node_modules      # Prevent host node_modules overwrite
+    ports:
+      - "3000:3000"
+      - "9229:9229"            # Node.js debugger port
